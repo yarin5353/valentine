@@ -1,0 +1,340 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>לשני 💖</title>
+
+  <!-- תצוגה מקדימה בוואטסאפ -->
+  <meta property="og:title" content="לשני 💖" />
+  <meta property="og:description" content="יש רק תשובה אחת נכונה 😈" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg1:#ffd6f3;
+      --bg2:#bfe9ff;
+      --card: rgba(255,255,255,.78);
+      --text:#111;
+      --yes1:#ff4fa3;
+      --yes2:#ff2f8f;
+      --no:#f4f6ff;
+      --shadow: 0 18px 60px rgba(0,0,0,.18);
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 20% 15%, var(--bg2), transparent 60%),
+        radial-gradient(900px 600px at 80% 85%, var(--bg1), transparent 60%),
+        linear-gradient(135deg, #fff1fb, #eaf7ff);
+      overflow:hidden;
+    }
+    .card{
+      width:min(560px, 92vw);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 28px;
+      padding: 26px 20px 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      backdrop-filter: blur(10px);
+    }
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(0,0,0,.06);
+      font-weight: 800;
+      margin: 0 auto 10px;
+    }
+    .center{ display:flex; justify-content:center; }
+    h1{
+      margin: 6px 0 6px;
+      text-align:center;
+      font-size: 44px;
+      letter-spacing:.2px;
+    }
+    p{
+      margin: 0 0 16px;
+      text-align:center;
+      font-size: 18px;
+      opacity:.9;
+      line-height:1.35;
+    }
+
+    /* זירת כפתורים */
+    .arena{
+      height: 190px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 16px;
+      padding: 12px;
+    }
+    .btn{
+      border:0;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 14px 26px;
+      border-radius: 999px;
+      cursor:pointer;
+      box-shadow: 0 10px 26px rgba(0,0,0,.14);
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .12s ease, filter .12s ease;
+      white-space:nowrap;
+    }
+    .btn:active{ transform: scale(.98); }
+
+    .btn-yes{
+      background: linear-gradient(180deg, var(--yes1), var(--yes2));
+      color:white;
+    }
+
+    /* "לא" בורח */
+    .btn-no{
+      position:absolute;
+      background: var(--no);
+      color:#25263a;
+      border: 1px dashed rgba(80,80,120,.35);
+    }
+
+    .small{
+      margin-top: 8px;
+      text-align:center;
+      font-size: 14px;
+      opacity:.7;
+    }
+
+    /* לבבות צפים */
+    .heart{
+      position:absolute;
+      font-size: 22px;
+      opacity:.22;
+      animation: floatUp 7s linear infinite;
+      pointer-events:none;
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(0) scale(1); opacity:.22; }
+      to{ transform: translateY(-110svh) scale(1.4); opacity:0; }
+    }
+
+    /* מודאל אחרי "כן" */
+    .overlay{
+      position: fixed;
+      inset:0;
+      background: rgba(0,0,0,.48);
+      display:none;
+      place-items:center;
+      padding: 18px;
+    }
+    .overlay.show{ display:grid; }
+
+    .modal{
+      width:min(560px, 94vw);
+      background: white;
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      text-align:center;
+      overflow:hidden;
+    }
+    .meme{
+      border-radius: 18px;
+      border: 1px solid rgba(0,0,0,.08);
+      background: linear-gradient(135deg, #ffe1f2, #dff5ff);
+      padding: 14px;
+    }
+    .modal h2{
+      margin: 12px 0 6px;
+      font-size: 34px;
+    }
+    .modal .line{
+      margin: 0 0 10px;
+      font-size: 18px;
+      opacity:.9;
+    }
+    .close{
+      margin-top: 8px;
+      background:#111;
+      color:#fff;
+    }
+    .tiny{
+      font-size: 13px;
+      opacity:.7;
+      margin: 6px 0 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="center">
+      <div class="badge">💌 לשני</div>
+    </div>
+
+    <h1>שאלה קטנה 😇</h1>
+    <p>
+      שני גואטה…<br>
+      האם תהיי הוולנטיין שלי? 💖<br>
+      (רמז: "לא" זה סתם לקישוט 😈)
+    </p>
+
+    <div class="arena" id="arena">
+      <button class="btn btn-yes" id="yesBtn">כן 💘</button>
+      <button class="btn btn-no" id="noBtn" type="button">לא 🙃</button>
+    </div>
+
+    <div class="small">נסה ללחוץ על "לא"… אם אתה מצליח אתה אגדה.</div>
+  </div>
+
+  <!-- מסך הצלחה -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="meme">
+        <!-- "תמונה" מצחיקה מובנית (SVG) -->
+        <svg viewBox="0 0 900 360" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".22"/>
+            </filter>
+          </defs>
+
+          <text x="450" y="85" text-anchor="middle" font-size="58" font-weight="900"
+                font-family="Arial" fill="#111" filter="url(#s)">
+            יֵשׁשׁשׁ! 🎉💖
+          </text>
+
+          <g transform="translate(450 200)" filter="url(#s)">
+            <circle r="95" fill="#fff"/>
+            <circle cx="-34" cy="-16" r="14" fill="#111"/>
+            <circle cx="34" cy="-16" r="14" fill="#111"/>
+            <path d="M -45 25 Q 0 70 45 25" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+          </g>
+
+          <text x="450" y="330" text-anchor="middle" font-size="34" font-weight="800"
+                font-family="Arial" fill="#111" opacity=".92">
+            נבחרת נכון. ירין מחייך עכשיו 😄
+          </text>
+        </svg>
+      </div>
+
+      <h2>שני 💖</h2>
+      <div class="line">
+        סגור. זה רשמי.<br>
+        הוולנטיין שלך הוא <b>ירין</b> 😎💘
+      </div>
+
+      <button class="btn close" id="closeBtn">סגור</button>
+      <div class="tiny">*אין החזרות ואין החלפות 😈</div>
+    </div>
+  </div>
+
+  <script>
+    const arena   = document.getElementById("arena");
+    const noBtn   = document.getElementById("noBtn");
+    const yesBtn  = document.getElementById("yesBtn");
+    const overlay = document.getElementById("overlay");
+    const closeBtn= document.getElementById("closeBtn");
+
+    // לבבות "רנדומליים" ברקע
+    function spawnHearts(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = Math.random() > 0.5 ? "💖" : "💘";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.bottom = "-40px";
+      h.style.animationDuration = (5 + Math.random()*5) + "s";
+      h.style.fontSize = (16 + Math.random()*22) + "px";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 11000);
+    }
+    setInterval(spawnHearts, 650);
+
+    // מונע "לתפוס" את כפתור לא בנייד
+    ["touchstart","touchmove"].forEach(evt =>
+      noBtn.addEventListener(evt, e => e.preventDefault(), {passive:false})
+    );
+
+    function moveNoButton(avoidX=null, avoidY=null){
+      const a = arena.getBoundingClientRect();
+      const b = noBtn.getBoundingClientRect();
+
+      const pad = 10;
+      const maxX = a.width  - b.width  - pad;
+      const maxY = a.height - b.height - pad;
+
+      for (let i=0; i<14; i++){
+        const x = pad + Math.random() * maxX;
+        const y = pad + Math.random() * maxY;
+
+        if (avoidX != null && avoidY != null){
+          const cx = a.left + x + b.width/2;
+          const cy = a.top  + y + b.height/2;
+          const dist = Math.hypot(cx-avoidX, cy-avoidY);
+          if (dist < 150) continue;
+        }
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top  = y + "px";
+        return;
+      }
+      noBtn.style.left = (pad + Math.random() * maxX) + "px";
+      noBtn.style.top  = (pad + Math.random() * maxY) + "px";
+    }
+
+    // מקום התחלתי של "לא"
+    function placeInitial(){
+      const a = arena.getBoundingClientRect();
+      noBtn.style.left = (a.width * 0.18) + "px";
+      noBtn.style.top  = (a.height * 0.55) + "px";
+    }
+    placeInitial();
+    window.addEventListener("resize", placeInitial);
+
+    // לברוח על התקרבות / ניסיון לחיצה
+    noBtn.addEventListener("mouseenter", (e) => moveNoButton(e.clientX, e.clientY));
+    noBtn.addEventListener("mousemove",  (e) => moveNoButton(e.clientX, e.clientY));
+    noBtn.addEventListener("pointerdown",(e) => moveNoButton(e.clientX, e.clientY));
+
+    // אם לוחצים קרוב ל"לא" בתוך הזירה -- גם יברח
+    arena.addEventListener("pointerdown", (e) => {
+      const b = noBtn.getBoundingClientRect();
+      const near =
+        e.clientX >= b.left - 35 && e.clientX <= b.right + 35 &&
+        e.clientY >= b.top  - 35 && e.clientY <= b.bottom + 35;
+      if (near) moveNoButton(e.clientX, e.clientY);
+    });
+
+    arena.addEventListener("touchstart", (e) => {
+      const t = e.touches && e.touches[0];
+      if (!t) return;
+      const b = noBtn.getBoundingClientRect();
+      const near =
+        t.clientX >= b.left - 45 && t.clientX <= b.right + 45 &&
+        t.clientY >= b.top  - 45 && t.clientY <= b.bottom + 45;
+      if (near) moveNoButton(t.clientX, t.clientY);
+    }, {passive:false});
+
+    // "כן" => מסך הצלחה
+    yesBtn.addEventListener("click", () => overlay.classList.add("show"));
+    closeBtn.addEventListener("click", () => overlay.classList.remove("show"));
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) overlay.classList.remove("show");
+    });
+  </script>
+</body>
+</html>
